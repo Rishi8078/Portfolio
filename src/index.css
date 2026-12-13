@@ -23,14 +23,10 @@
   html,
   body {
     font-family: 'Space Grotesk', sans-serif;
-    background-color: #F0F2F5;
+    /* Same navy as the app shell, so pinch-zoom and overscroll on phones show no light edge. */
+    background-color: #040810;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-  }
-
-  .dark html,
-  .dark body {
-    background-color: #0F172A;
   }
 
   body::-webkit-scrollbar,
