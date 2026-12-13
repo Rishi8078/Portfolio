@@ -1,11 +1,12 @@
 import { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
+import GlassSurface from './GlassSurface';
 import resume from '../assets/resume.pdf';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useActiveSection } from '../context/ActiveSectionContext';
 
-const sections = ['intro', 'work', 'values', 'background', 'blog', 'hobbies', 'contact'] as const;
+const sections = ['intro', 'work', 'background', 'blog', 'hobbies', 'contact'] as const;
 
 export default function Navigation() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -21,11 +22,13 @@ export default function Navigation() {
   }, []);
 
   const isActive = (section: string) => {
+    if (section === 'background') return location.pathname === '/background';
     if (section === 'hobbies' && !isHome && (location.pathname === '/photography' || location.pathname === '/music')) return true;
     return isHome && activeSection === section;
   };
 
   const navLinkProps = (sec: string) => {
+    if (sec === 'background') return { as: Link as any, to: '/background' };
     if (isHome) {
       return { as: 'a' as const, href: `#${sec}` };
     }
@@ -96,8 +99,8 @@ export default function Navigation() {
         transition={{ duration: 0.8 }}
         className="fixed left-0 top-0 z-[101] hidden w-full lg:block"
       >
-        <div className="px-8 pt-6">
-          <div className={`mx-auto flex max-w-6xl items-center justify-between rounded-full border px-4 py-3 transition duration-500 overflow-visible ${isScrolled || !isHome ? 'border-white/10 bg-white/[0.02] backdrop-blur-md shadow-[0_0_30px_-10px_rgba(255,255,255,0.05)]' : 'border-transparent bg-transparent'} `}>
+        {/* Name and résumé pinned to the edges; section links sit in a glass pill in the middle */}
+        <div className="relative mt-6 flex h-[52px] items-center justify-between px-10 xl:px-14">
             {isHome ? (
               <a
                 href="#intro"
@@ -113,7 +116,16 @@ export default function Navigation() {
                 Rishib
               </Link>
             )}
-            <div className="flex items-center gap-5">
+            <GlassSurface
+              width="auto"
+              height={52}
+              borderRadius={26}
+              backgroundOpacity={0.12}
+              distortionScale={-120}
+              className="!absolute left-1/2 top-0 -translate-x-1/2"
+              style={{ colorScheme: 'dark' }}
+            >
+              <div className="flex items-center gap-6 px-5">
               {sections.map(sec => {
                 const { as: Comp, ...linkProps } = navLinkProps(sec);
                 return (
@@ -126,17 +138,13 @@ export default function Navigation() {
                   </Comp>
                 );
               })}
-            </div>
-            <div className="flex items-center gap-3">
-              <a
-                href={resume}
-                download
-                className="rounded-full border border-white/10 bg-white/[0.03] px-4 py-2 text-xs font-semibold uppercase tracking-[0.08em] text-white/80 transition hover:border-white/30 hover:bg-white/[0.08] hover:text-white"
-              >
-                Resume
-              </a>
-            </div>
-          </div>
+              </div>
+            </GlassSurface>
+            <img
+              src="/img/avatar.webp"
+              alt="Rishib Iyapady"
+              className="h-12 w-12 rounded-full border border-white/20 object-cover shadow-[0_10px_30px_-10px_rgba(0,0,0,0.9)]"
+            />
         </div>
       </motion.nav>
 

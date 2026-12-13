@@ -1,15 +1,16 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { useLayoutEffect } from 'react';
+import { bandPhotos } from '../data/photos';
+import Masonry from '../components/Masonry';
 
-// Example structured data for tracks
-const tracks = [
-    { id: 1, title: 'Midnight Echoes', duration: '3:42', plays: '124K' },
-    { id: 2, title: 'Neon Horizon', duration: '4:15', plays: '98K' },
-    { id: 3, title: 'Lost in the Grid', duration: '2:58', plays: '210K' },
-    { id: 4, title: 'Synthetic Dreams', duration: '5:01', plays: '85K' },
-    { id: 5, title: 'Vapor Wave', duration: '3:20', plays: '150K' },
-];
+const bandItems = bandPhotos.map(photo => ({
+    id: photo.id,
+    img: photo.url,
+    width: photo.width,
+    height: photo.height,
+    alt: photo.caption,
+}));
 
 export default function MusicPage() {
     // Scroll to top on mount
@@ -75,11 +76,10 @@ export default function MusicPage() {
                         className="w-full max-w-[300px] shrink-0"
                     >
                         <div className="relative aspect-square w-full rounded-2xl overflow-hidden bg-white/5 border border-white/10 shadow-2xl">
-                            {/* Replace with actual band/singer photo */}
                             <img
-                                src="https://images.unsplash.com/photo-1598387181032-a3103a2db5b3?q=80&w=2076&auto=format&fit=crop"
-                                alt="Band Profile"
-                                className="w-full h-full object-cover"
+                                src="/img/IMG_5955.webp"
+                                alt="Rishib singing on stage"
+                                className="w-full h-full object-cover object-top"
                             />
                             <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
                         </div>
@@ -97,78 +97,28 @@ export default function MusicPage() {
                                 The <span className="text-white/60">Sound</span>
                             </h2>
                             <p className="max-w-xl text-white/70 text-[1.05rem] leading-relaxed mt-4">
-                                When I'm not writing code, I'm writing melodies. I am the lead singer for an indie-electronic project. Here's a selection of our latest tracks and upcoming releases.
+                                When I'm not writing code, I'm writing melodies. I am the lead singer for an indie-electronic project.
                             </p>
-                        </div>
-
-                        {/* Quick Actions */}
-                        <div className="flex items-center gap-4 mt-4">
-                            <button
-                                type="button"
-                                disabled
-                                aria-disabled="true"
-                                title="Coming soon"
-                                className="flex items-center gap-2 px-6 py-3 rounded-full bg-white text-black font-semibold opacity-50 cursor-not-allowed"
-                            >
-                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" className="translate-x-0.5">
-                                    <polygon points="5 3 19 12 5 21 5 3"></polygon>
-                                </svg>
-                                Listen Now
-                            </button>
-                            <button
-                                type="button"
-                                disabled
-                                aria-disabled="true"
-                                title="Coming soon"
-                                className="flex items-center gap-2 px-6 py-3 rounded-full bg-white/[0.05] border border-white/10 text-white font-semibold opacity-50 cursor-not-allowed"
-                            >
-                                View on Spotify
-                            </button>
                         </div>
                     </div>
                 </div>
 
-                {/* Tracklist */}
+                {/* Band Photos */}
                 <div className="flex flex-col gap-6">
                     <h3 className="font-display text-2xl font-semibold tracking-tight text-white/80 border-b border-white/10 pb-4">
-                        Popular Tracks
+                        Live
                     </h3>
-
-                    <div className="flex flex-col">
-                        {tracks.map((track, index) => (
-                            <div
-                                key={track.id}
-                                className="group flex flex-col sm:flex-row sm:items-center justify-between p-4 rounded-xl hover:bg-white/[0.03] border border-transparent hover:border-white/5 transition duration-300 gap-4"
-                            >
-                                <div className="flex items-center gap-2">
-                                    <span className="font-mono text-xs text-white/70 w-6 text-center shrink-0">
-                                        {index + 1}
-                                    </span>
-                                    <button
-                                        type="button"
-                                        aria-label={`Play ${track.title}`}
-                                        className="flex items-center justify-center w-11 h-11 shrink-0 text-white/60 hover:text-white transition-colors"
-                                    >
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                                            <polygon points="5 3 19 12 5 21 5 3"></polygon>
-                                        </svg>
-                                    </button>
-                                    <span className="font-display text-lg text-white/80 group-hover:text-white transition-colors">
-                                        {track.title}
-                                    </span>
-                                </div>
-
-                                <div className="flex items-center justify-between sm:justify-end gap-12 sm:gap-20 sm:w-[250px] pl-10 sm:pl-0">
-                                    <span className="font-mono text-[0.75rem] text-white/60 group-hover:text-white/90 transition-colors">
-                                        {track.plays}
-                                    </span>
-                                    <span className="font-mono text-xs text-white/60 group-hover:text-white/90 transition-colors">
-                                        {track.duration}
-                                    </span>
-                                </div>
-                            </div>
-                        ))}
-                    </div>
+                    <Masonry
+                        items={bandItems}
+                        columns="auto"
+                        columnWidth={240}
+                        gap={16}
+                        radius={16}
+                        animateFrom="bottom"
+                        hoverEffect="zoom"
+                        captions="none"
+                        lightbox
+                    />
                 </div>
             </motion.div>
         </div>

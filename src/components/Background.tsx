@@ -13,13 +13,13 @@ const workExperiences = [
     company: "Hamburg University of Technology",
     role: "Research Assistant",
     period: "Mar 2024 – Dec 2025",
-    description: "Automated the research data pipeline by developing a modular suite of MATLAB scripts for end-to-end data ingestion, preprocessing, and analysis. Built a standalone MATLAB App GUI to eliminate manual analysis and improve reproducibility.",
+    description: "Wrote MATLAB scripts that load, clean and analyse the lab's research data, and a standalone MATLAB app so the analysis no longer has to be done by hand.",
   },
   {
     company: "Cognizant",
     role: "Data Engineer",
     period: "Sep 2021 – Aug 2023",
-    description: "Developed and maintained ETL pipelines using Informatica. Optimized data warehousing queries for scalability. Automated monitoring workflows with Unix Shell scripts and maintained version control utilizing Git.",
+    description: "Built and maintained ETL pipelines in Informatica, sped up data-warehouse queries, and automated monitoring with shell scripts.",
   },
 ];
 
@@ -28,24 +28,24 @@ const education = [
     institution: "Technische Universität Hamburg",
     degree: "M.Sc. Microelectronics and Microsystems",
     period: "Oct 2023 – Present",
-    description: "Expertise in Advanced IC Design, Semiconductor Technology, Edge Intelligence, and Embedded System integration.",
+    description: "Focus on IC design, semiconductor technology, edge AI and embedded systems.",
   },
   {
     institution: "Federal Institute of Science and Technology",
     degree: "B.Tech Electrical & Electronics Engineering",
     period: "Sep 2017 – Apr 2021",
-    description: "Foundational engineering studies focused on circuit analysis, energy systems, and electronic instrumentation.",
+    description: "Circuit analysis, energy systems and electronic instrumentation.",
   },
 ];
 
 const containerVariants = makeContainerVariants(0.1, 0.1);
 
-export default function Background() {
+/** Full timeline, shown on /background. */
+export function BackgroundFull() {
   return (
     <section
-      id="background"
-      className="relative flex w-full flex-col items-start justify-center overflow-hidden bg-[#040810] px-6 py-24 sm:px-10 sm:py-32 lg:px-16"
-      aria-labelledby="experience-title"
+      className="relative flex w-full flex-col items-start justify-center overflow-hidden bg-[#040810] px-6 pb-24 pt-32 sm:px-10 lg:px-16"
+      aria-label="Work and academia"
     >
       {/* Cinematic Background Elements */}
       <div className="pointer-events-none absolute inset-0">
@@ -81,9 +81,6 @@ export default function Background() {
           viewport={sectionViewport}
           className="mx-auto mb-16 flex max-w-4xl flex-col items-center justify-center text-center sm:mb-24"
         >
-          <motion.div variants={fadeUpVariants} className="mb-6 rounded-full border border-white/10 bg-white/5 px-4 py-1.5 font-mono text-xs font-bold uppercase tracking-[0.2em] text-white/70 backdrop-blur-md">
-            Chapter 04 · Timeline
-          </motion.div>
           <GlitchHeading variants={fadeUpVariants} dataText="WORK & ACADEMIA" className="section-heading-glow font-pixel text-[3rem] uppercase leading-[0.85] tracking-tight text-white sm:text-[4.5rem] md:text-[6rem] lg:text-[7.5rem]">
             Work &<br />
             <span className="text-white/60">Academia</span>
@@ -97,7 +94,7 @@ export default function Background() {
               Industry
             </h3>
             <motion.div
-              className="relative flex flex-col gap-8 sm:pl-10"
+              className="relative flex flex-col gap-8"
               variants={containerVariants}
               initial="hidden"
               whileInView="visible"
@@ -105,12 +102,6 @@ export default function Background() {
             >
               {workExperiences.map((exp, index) => (
                 <motion.div key={index} variants={itemVariants} className="group relative">
-                  {/* Timeline segment — mirrors the progress rail's scrub-bar design */}
-                  <div className="absolute -left-10 top-7 hidden sm:block">
-                    <div className="relative h-8 w-1.5 overflow-hidden rounded-full bg-white/10 transition duration-300 group-hover:bg-white/20 group-hover:shadow-[0_0_10px_rgba(96,165,250,0.5)] group-hover:ring-1 group-hover:ring-[#60A5FA]/40">
-                      <div className="absolute bottom-0 left-0 right-0 h-full rounded-full bg-gradient-to-t from-[#60A5FA] to-white/80 opacity-70 shadow-[0_0_8px_rgba(96,165,250,0.8)] transition-opacity duration-300 group-hover:opacity-100" />
-                    </div>
-                  </div>
                   <div className="relative flex flex-col justify-between overflow-hidden rounded-xl border border-white/10 bg-black/40 p-6 backdrop-blur-sm transition group-hover:border-[#60A5FA]/30 group-hover:bg-[#60A5FA]/[0.04] group-hover:shadow-[0_0_30px_-10px_rgba(96,165,250,0.3)] sm:p-8">
                     {/* Corner glow on hover */}
                     <div className="pointer-events-none absolute -right-20 -top-20 h-48 w-48 rounded-full bg-[radial-gradient(circle,rgba(96,165,250,0.12),transparent_70%)] opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
@@ -145,7 +136,7 @@ export default function Background() {
               Education
             </h3>
             <motion.div
-              className="relative flex flex-col gap-8 sm:pl-10"
+              className="relative flex flex-col gap-8"
               variants={containerVariants}
               initial="hidden"
               whileInView="visible"
@@ -153,12 +144,6 @@ export default function Background() {
             >
               {education.map((edu, index) => (
                 <motion.div key={index} variants={itemVariants} className="group relative">
-                  {/* Timeline segment — mirrors the progress rail's scrub-bar design */}
-                  <div className="absolute -left-10 top-7 hidden sm:block">
-                    <div className="relative h-8 w-1.5 overflow-hidden rounded-full bg-white/10 transition duration-300 group-hover:bg-white/20 group-hover:shadow-[0_0_10px_rgba(167,139,250,0.5)] group-hover:ring-1 group-hover:ring-[#A78BFA]/40">
-                      <div className="absolute bottom-0 left-0 right-0 h-full rounded-full bg-gradient-to-t from-[#A78BFA] to-white/80 opacity-70 shadow-[0_0_8px_rgba(167,139,250,0.8)] transition-opacity duration-300 group-hover:opacity-100" />
-                    </div>
-                  </div>
                   <div className="relative flex flex-col justify-between overflow-hidden rounded-xl border border-white/10 bg-black/40 p-6 backdrop-blur-sm transition group-hover:border-[#A78BFA]/30 group-hover:bg-[#A78BFA]/[0.04] group-hover:shadow-[0_0_30px_-10px_rgba(167,139,250,0.3)] sm:p-8">
                     {/* Corner glow on hover */}
                     <div className="pointer-events-none absolute -right-20 -top-20 h-48 w-48 rounded-full bg-[radial-gradient(circle,rgba(167,139,250,0.12),transparent_70%)] opacity-0 transition-opacity duration-500 group-hover:opacity-100" />

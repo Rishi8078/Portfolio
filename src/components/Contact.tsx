@@ -1,6 +1,4 @@
 import { motion } from 'framer-motion';
-import Lottie from 'lottie-react';
-import contactAnimation from '../assets/contact-lottie.json';
 import { fadeUpVariants, sectionViewport } from '../lib/motion';
 import GlitchHeading from './GlitchHeading';
 
@@ -100,42 +98,22 @@ export default function Contact() {
           viewport={sectionViewport}
           className="mb-16 flex w-full max-w-4xl flex-col items-center text-center"
         >
-          <motion.div variants={fadeUpVariants} className="mb-8 rounded-full border border-white/10 bg-white/5 px-6 py-2 pb-2.5 backdrop-blur-md">
-            <span className="font-mono text-xs font-bold uppercase tracking-[0.3em] text-white/70">
-              Chapter 07 · Connect
-            </span>
-          </motion.div>
+          <motion.img
+            variants={fadeUpVariants}
+            src="/img/avatar.webp"
+            alt="Rishib Iyapady"
+            loading="lazy"
+            className="mb-10 h-28 w-28 rounded-full border border-white/15 object-cover shadow-[0_20px_60px_-15px_rgba(0,0,0,0.9)] sm:h-32 sm:w-32"
+          />
           <GlitchHeading variants={fadeUpVariants} dataText="LET'S CONNECT" className="section-heading-glow font-pixel text-[3rem] uppercase leading-[0.85] tracking-tight text-white sm:text-[4.5rem] md:text-[6rem] lg:text-[7.5rem]">
             Let's <span className="text-white/60">Connect</span>
           </GlitchHeading>
           <motion.p variants={fadeUpVariants} className="mt-8 max-w-2xl font-mono text-sm leading-relaxed text-white/70 sm:text-base md:text-lg">
-            Whether you're building the next generation of physical products or need to scale your device data pipelines to the edge, I'm ready to collaborate.
+            Working on robots, embedded hardware or smart-home tech? I'd like to hear about it.
           </motion.p>
         </motion.div>
 
-        {/* Center Lottie and Cards */}
         <div className="flex w-full flex-col items-center gap-12">
-
-          {/* Lottie Animation Container */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1, ease: "easeOut", delay: 0.2 }}
-            viewport={{ once: true }}
-            className="relative flex w-full max-w-[240px] sm:max-w-[280px] justify-center"
-          >
-            <div className="relative w-full drop-shadow-2xl">
-              <Lottie 
-                animationData={contactAnimation} 
-                loop={true} 
-                className="w-full h-full opacity-90"
-              />
-            </div>
-            
-            {/* Symmetrical Decorative Elements */}
-            <div className="absolute -left-8 top-1/2 -z-10 h-[30rem] w-[30rem] -translate-y-1/2 rounded-full bg-[radial-gradient(50%_50%_at_50%_50%,rgba(37,99,235,0.1),transparent_100%)]" />
-            <div className="absolute -right-8 top-1/2 -z-10 h-[30rem] w-[30rem] -translate-y-1/2 rounded-full bg-[radial-gradient(50%_50%_at_50%_50%,rgba(5,150,105,0.1),transparent_100%)]" />
-          </motion.div>
 
           {/* Interactive Links Array */}
           <motion.div

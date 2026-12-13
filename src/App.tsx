@@ -2,16 +2,12 @@ import { useState, useEffect, useLayoutEffect, Suspense, lazy, useRef } from 're
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { Loading } from './components/Loading';
 import { motion, AnimatePresence, MotionConfig } from 'framer-motion';
-import Fireflies from './components/Fireflies';
 import { ActiveSectionProvider } from './context/ActiveSectionContext';
 import BackgroundTint from './components/BackgroundTint';
-import ProgressRail from './components/ProgressRail';
 
 const Navigation = lazy(() => import('./components/Navigation'));
 const Hero = lazy(() => import('./components/Hero'));
 const Work = lazy(() => import('./components/Work'));
-const Value = lazy(() => import('./components/Value'));
-const Background = lazy(() => import('./components/Background'));
 const Blog = lazy(() => import('./components/Blog'));
 const Contact = lazy(() => import('./components/Contact'));
 const Hobbies = lazy(() => import('./components/Hobbies'));
@@ -19,14 +15,13 @@ const BlogPost = lazy(() => import('./pages/BlogPost'));
 const BlogArchivePage = lazy(() => import('./pages/BlogArchivePage'));
 const PhotographyPage = lazy(() => import('./pages/PhotographyPage'));
 const MusicPage = lazy(() => import('./pages/MusicPage'));
+const BackgroundPage = lazy(() => import('./pages/BackgroundPage'));
 
 function HomeSection() {
   return (
     <main>
       <Hero />
       <Work />
-      <Value />
-      <Background />
       <Blog />
       <Hobbies />
       <Contact />
@@ -59,7 +54,6 @@ function AppContent() {
   return (
     <ActiveSectionProvider isHome={isHome}>
       {isHome && <BackgroundTint />}
-      {isHome && <ProgressRail />}
       <Navigation />
       <div style={{ display: isHome ? 'block' : 'none' }}>
         <HomeSection />
@@ -70,6 +64,7 @@ function AppContent() {
           <Route path="/blog" element={<BlogArchivePage />} />
           <Route path="/photography" element={<PhotographyPage />} />
           <Route path="/music" element={<MusicPage />} />
+          <Route path="/background" element={<BackgroundPage />} />
         </Routes>
       )}
     </ActiveSectionProvider>
@@ -94,7 +89,6 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       <BrowserRouter>
         <div className="min-h-screen bg-[#040810] text-white selection:bg-white/30 transition-colors relative">
-          <Fireflies count={35} />
           <AnimatePresence>
             {isLoading && !hasLoadedOnce && (
               <Loading setIsLoading={setIsLoading} />

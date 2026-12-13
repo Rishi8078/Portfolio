@@ -85,14 +85,11 @@ export default function Blog() {
           className="mb-16 mx-auto flex w-full max-w-4xl flex-col items-center text-center"
         >
 
-          <motion.div variants={fadeUpVariants} className="mb-6 rounded-full border border-white/10 bg-white/5 px-6 py-2 pb-2.5 font-mono text-xs font-bold uppercase tracking-[0.2em] text-white/70 backdrop-blur-md">
-            Chapter 05 · Writings
-          </motion.div>
           <GlitchHeading variants={fadeUpVariants} id="blog-title" dataText="MY THOUGHTS" className="section-heading-glow font-pixel text-[3rem] uppercase leading-[0.85] tracking-tight text-white sm:text-[4.5rem] md:text-[6rem] lg:text-[7.5rem]">
             My <span className="text-white/60">Thoughts</span>
           </GlitchHeading>
           <motion.p variants={fadeUpVariants} className="mt-6 max-w-2xl text-[1.05rem] leading-relaxed text-white/60 sm:text-[1.15rem]">
-            Engineering logs, architectural decisions, and essays on building embedded edge systems.
+            Write-ups and how-to guides from my projects and homelab.
           </motion.p>
         </motion.div>
 

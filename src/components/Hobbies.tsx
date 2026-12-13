@@ -20,14 +20,11 @@ export default function Hobbies() {
                     variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.15 } } }}
                     className="mb-16 md:mb-24 mx-auto flex w-full max-w-4xl flex-col items-center text-center"
                 >
-                    <motion.div variants={fadeUpVariants} className="mb-6 rounded-full border border-white/10 bg-white/5 px-6 py-2 pb-2.5 font-mono text-xs font-bold uppercase tracking-[0.2em] text-white/70 backdrop-blur-md">
-                        Chapter 06 · Side Quests
-                    </motion.div>
                     <GlitchHeading variants={fadeUpVariants} id="hobbies-title" dataText="CREATIVE OUTLETS" className="section-heading-glow font-pixel text-[3rem] uppercase leading-[0.85] tracking-tight text-white sm:text-[4.5rem] md:text-[6rem] lg:text-[7.5rem]">
                         Creative <span className="text-white/60">Outlets</span>
                     </GlitchHeading>
                     <motion.p variants={fadeUpVariants} className="mt-6 max-w-2xl text-[1.05rem] leading-relaxed text-white/60 sm:text-[1.15rem]">
-                        Outside of coding, I spend most of my time behind the lens or in front of the mic. Exploring light, shadow, and sound.
+                        Outside of engineering, I'm usually behind a camera or in front of a mic with my band.
                     </motion.p>
                 </motion.div>
 
@@ -88,8 +85,8 @@ export default function Hobbies() {
                             {/* Background Image */}
                             <div className="absolute inset-0 z-0">
                                 <img
-                                    src="https://images.unsplash.com/photo-1598387181032-a3103a2db5b3?q=80&w=2076&auto=format&fit=crop"
-                                    alt="Music backdrop"
+                                    src="/img/IMG_4602.webp"
+                                    alt="The band performing live on stage"
                                     className="w-full h-full object-cover transition-[transform,opacity] duration-700 group-hover:scale-105 opacity-90 group-hover:opacity-100"
                                 />
                                 <div className="absolute inset-0 bg-gradient-to-b from-transparent from-50% to-[#040810]/90" />
@@ -107,7 +104,7 @@ export default function Hobbies() {
                                         Music & Band
                                     </h3>
                                     <p className="font-mono text-sm text-white/80 group-hover:text-white transition-colors duration-500 delay-75">
-                                        Listen to Tracks →
+                                        View Photos →
                                     </p>
                                 </div>
                             </div>
