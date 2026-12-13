@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, LayoutGroup, motion, useInView, useReducedMotion } from "framer-motion";
+import TechChip, { TechStack } from './TechChip';
 import { fadeUpVariants, makeContainerVariants, itemVariants, sectionViewport } from '../lib/motion';
 
 type Project = {
@@ -214,11 +215,7 @@ function ProjectCard({ project, index, large, onOpen }: { project: Project; inde
 
         <div className="mt-auto border-t border-white/5 pt-6">
           <div className="mb-6 flex flex-wrap gap-2">
-            {project.technologies.map(tech => (
-              <span key={tech} className="rounded-md bg-white/[0.03] px-2.5 py-1.5 font-mono text-xs text-white/65">
-                {tech}
-              </span>
-            ))}
+            <TechStack names={project.technologies} />
           </div>
           <div className="flex items-center font-mono text-xs font-semibold uppercase tracking-widest text-white/60 transition-colors group-hover:text-white/90">
             <span className="mr-3">Details</span>
@@ -301,7 +298,7 @@ function ProjectPanel({ project, onClose }: { project: Project; onClose: () => v
             )}
             <div className="mt-8 flex flex-wrap gap-2 border-t border-white/10 pt-6">
               {project.technologies.map(tech => (
-                <span key={tech} className="rounded-md bg-white/[0.05] px-2.5 py-1.5 font-mono text-xs text-white/70">{tech}</span>
+                <TechChip key={tech} name={tech} />
               ))}
             </div>
             {project.link && (
