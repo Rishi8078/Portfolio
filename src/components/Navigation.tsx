@@ -2,7 +2,6 @@ import { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 import GlassSurface from './GlassSurface';
-import resume from '../assets/resume.pdf';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useActiveSection } from '../context/ActiveSectionContext';
 
@@ -76,16 +75,6 @@ export default function Navigation() {
                     </motion.div>
                   );
                 })}
-                <div className="pt-6 mt-4 w-full border-t border-white/10">
-                  <a
-                    href={resume}
-                    download
-                    onClick={() => setIsMenuOpen(false)}
-                    className="inline-block rounded-full border border-white/10 bg-white/[0.03] px-6 py-2.5 text-sm font-semibold uppercase tracking-[0.08em] text-white/80 transition hover:bg-white/[0.08] hover:text-white"
-                  >
-                    Resume ↓
-                  </a>
-                </div>
               </div>
             </motion.div>
           </motion.div>
