@@ -1,5 +1,6 @@
 import wifiSensingContent from '../content/posts/wifi-sensing.md?raw';
 import mcpContent from '../content/posts/decoding-mcp-hype.md?raw';
+import pixieBrainContent from '../content/posts/pixie-spiking-brain.md?raw';
 import gpuPassthroughContent from '../content/posts/Proxmox LXC GPU Passthruogh Setup Guide.md?raw';
 
 export interface Post {
@@ -14,6 +15,16 @@ export interface Post {
 }
 
 export const posts: Post[] = [
+  {
+    id: "pixie-spiking-brain",
+    title: "Giving Pixie a Nervous System: Emergent Behaviour on an ESP32-S3",
+    date: "Dec 13, 2026",
+    author: "Rishi",
+    category: "Robotics",
+    description: "Random timers made Pixie feel like a screensaver with a face. So I gave it a tiny spiking neural network that decides where it looks, when it sneezes and how it breathes. Here's how 160 neurons made a desk robot feel alive.",
+    content: pixieBrainContent,
+    image: "/img/pixie.webp"
+  },
   {
     id: "wifi-sensing",
     title: "Your WiFi Already Sees You",
