@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { Link } from "react-router-dom";
 import { AnimatePresence, LayoutGroup, motion, useInView, useReducedMotion } from "framer-motion";
 import TechChip, { TechStack } from './TechChip';
 import { fadeUpVariants, makeContainerVariants, itemVariants, sectionViewport } from '../lib/motion';
@@ -10,6 +11,8 @@ type Project = {
   technologies: string[];
   category: string;
   link?: string;
+  /** Blog post about the project, linked from the detail panel. */
+  post?: string;
   image?: string;
   imageAlt?: string;
   /** Muted loop: plays on hover in the card, automatically in the panel. */
@@ -21,6 +24,7 @@ type Project = {
 const featured: Project[] = [
   {
     title: "Pixie Desk Robot",
+    post: "/post/pixie-spiking-brain",
     description: "An ESP32-S3 desk pet with an OLED face and a pan/tilt servo head. It wakes to its name offline, reacts to what is happening on my PC, and runs a small spiking neural network for its idle behaviour.",
     technologies: ["ESP32-S3", "ESP-SR", "C++", "MQTT", "Servos", "OLED"],
     category: "Robotics · Personal",
@@ -301,16 +305,30 @@ function ProjectPanel({ project, onClose }: { project: Project; onClose: () => v
                 <TechChip key={tech} name={tech} />
               ))}
             </div>
-            {project.link && (
-              <a
-                href={project.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-8 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-xs font-bold uppercase tracking-[0.15em] text-black transition-transform hover:scale-[1.03]"
-              >
-                View on GitHub
-                <svg aria-hidden="true" className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.2} d="M7 17 17 7M8 7h9v9" /></svg>
-              </a>
+            {(project.post || project.link) && (
+              <div className="mt-8 flex flex-wrap gap-3">
+                {project.post && (
+                  <Link
+                    to={project.post}
+                    onClick={onClose /* home stays mounted behind routes: close so the scroll lock is released */}
+                    className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-xs font-bold uppercase tracking-[0.15em] text-black transition-transform hover:scale-[1.03]"
+                  >
+                    Read the write-up
+                    <svg aria-hidden="true" className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.2} d="M5 12h14m-6-6 6 6-6 6" /></svg>
+                  </Link>
+                )}
+                {project.link && (
+                  <a
+                    href={project.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`inline-flex items-center gap-2 rounded-full px-6 py-3 text-xs font-bold uppercase tracking-[0.15em] transition-transform hover:scale-[1.03] ${project.post ? 'border border-white/25 text-white' : 'bg-white text-black'}`}
+                  >
+                    View on GitHub
+                    <svg aria-hidden="true" className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.2} d="M7 17 17 7M8 7h9v9" /></svg>
+                  </a>
+                )}
+              </div>
             )}
           </motion.div>
         </div>
