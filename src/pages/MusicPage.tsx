@@ -1,22 +1,34 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { useLayoutEffect } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { bandPhotos } from '../data/photos';
-import Masonry from '../components/Masonry';
+import BounceCards from '../components/BounceCards';
+import GlitchHeading from '../components/GlitchHeading';
+import { fadeUpVariants } from '../lib/motion';
 
-const bandItems = bandPhotos.map(photo => ({
-    id: photo.id,
-    img: photo.url,
-    width: photo.width,
-    height: photo.height,
-    alt: photo.caption,
-}));
+const bandCards = bandPhotos.map(photo => ({ src: photo.url, alt: photo.caption }));
+// The stage photo sits in the middle of the top row and stands out until the first hover.
+const singer = { src: '/img/singer.webp', alt: 'Rishib singing on stage' };
+const bandRows = [[...bandCards.slice(0, 2), singer, ...bandCards.slice(2, 4)], bandCards.slice(4)];
 
 export default function MusicPage() {
     // Scroll to top on mount
     useLayoutEffect(() => {
         window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
     }, []);
+
+    // Bounce Cards takes pixel sizes: fit the fan to the width available (small cards: the photos aren't sharp).
+    const liveRef = useRef<HTMLDivElement>(null);
+    const [liveW, setLiveW] = useState(0);
+    useEffect(() => {
+        const el = liveRef.current;
+        if (!el) return;
+        const ro = new ResizeObserver(([e]) => setLiveW(e.contentRect.width));
+        ro.observe(el);
+        return () => ro.disconnect();
+    }, []);
+    const card = liveW < 640 ? 145 : 250;
+    const spreadFor = (n: number) => Math.max(0, Math.min(card * 0.9, (liveW - card - 40) / (n - 1)));
 
     return (
         <div className="min-h-screen bg-[#040810] relative overflow-hidden pt-32 pb-24">
@@ -35,90 +47,58 @@ export default function MusicPage() {
                 }}
             />
 
+            <Link
+                to="/"
+                aria-label="Back to home"
+                className="absolute left-6 top-28 z-20 flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-white/[0.03] text-white/60 transition hover:bg-white/10 hover:text-white sm:left-10 lg:left-16"
+            >
+                <svg aria-hidden="true" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 12H5m7 7-7-7 7-7" /></svg>
+            </Link>
+
             <motion.div
                 initial={{ y: 30, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
                 transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
                 className="relative z-10 w-full max-w-5xl mx-auto px-6 sm:px-8 lg:px-16"
             >
-                {/* Navigation */}
-                <div className="mb-12">
-                    <Link
-                        to="/"
-                        className="group flex w-11 h-11 items-center justify-center rounded-full bg-white/[0.03] border border-white/20 text-white/60 transition duration-200 hover:bg-white/10 hover:text-white hover:border-white/20 hover:scale-105"
-                        aria-label="Back to home"
-                    >
-                        <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            width="18"
-                            height="18"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="2"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            className="transition-transform duration-500 group-hover:-translate-x-0.5"
-                        >
-                            <path d="M19 12H5" />
-                            <path d="M12 19l-7-7 7-7" />
-                        </svg>
-                    </Link>
-                </div>
 
-                {/* Hero Area */}
-                <div className="flex flex-col md:flex-row gap-10 md:gap-16 items-start mb-20">
-                    {/* Album Art / Singer Profile */}
-                    <motion.div
-                        initial={{ scale: 0.95, opacity: 0 }}
-                        animate={{ scale: 1, opacity: 1 }}
-                        transition={{ delay: 0.2, duration: 0.6 }}
-                        className="w-full max-w-[300px] shrink-0"
-                    >
-                        <div className="relative aspect-square w-full rounded-2xl overflow-hidden bg-white/5 border border-white/10 shadow-2xl">
-                            <img
-                                src="/img/IMG_5955.webp"
-                                alt="Rishib singing on stage"
-                                className="w-full h-full object-cover object-top"
-                            />
-                            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-                        </div>
-                    </motion.div>
-
-                    {/* Details */}
-                    <div className="flex flex-col gap-6 pt-4">
-                        <div className="inline-flex rounded-full border border-white/10 bg-white/5 px-4 py-1.5 backdrop-blur-md self-start">
-                            <p className="font-mono text-xs font-bold uppercase tracking-[0.3em] text-white/70">
-                                Main Singer / Vocals
-                            </p>
-                        </div>
-                        <div>
-                            <h2 className="font-pixel text-4xl sm:text-5xl uppercase tracking-tight text-white/90">
-                                The <span className="text-white/60">Sound</span>
-                            </h2>
-                            <p className="max-w-xl text-white/70 text-[1.05rem] leading-relaxed mt-4">
-                                When I'm not writing code, I'm writing melodies. I am the lead singer for an indie-electronic project.
-                            </p>
-                        </div>
-                    </div>
-                </div>
+                {/* Heading: same layout as /background */}
+                <motion.div
+                    variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.15 } } }}
+                    initial="hidden"
+                    animate="visible"
+                    className="mx-auto mb-16 flex max-w-4xl flex-col items-center justify-center text-center sm:mb-24"
+                >
+                    <GlitchHeading variants={fadeUpVariants} dataText="MUSIC & BAND" className="section-heading-glow font-pixel text-[3rem] uppercase leading-[0.85] tracking-tight text-white sm:text-[4.5rem] md:text-[6rem] lg:text-[7.5rem]">
+                        Music &<br />
+                        <span className="text-white/60">Band</span>
+                    </GlitchHeading>
+                    <motion.p variants={fadeUpVariants} className="mt-8 max-w-xl text-[1.05rem] leading-relaxed text-white/70">
+                        I sing lead in a band.
+                    </motion.p>
+                </motion.div>
 
                 {/* Band Photos */}
                 <div className="flex flex-col gap-6">
-                    <h3 className="font-display text-2xl font-semibold tracking-tight text-white/80 border-b border-white/10 pb-4">
-                        Live
-                    </h3>
-                    <Masonry
-                        items={bandItems}
-                        columns="auto"
-                        columnWidth={240}
-                        gap={16}
-                        radius={16}
-                        animateFrom="bottom"
-                        hoverEffect="zoom"
-                        captions="none"
-                        lightbox
-                    />
+                    <div ref={liveRef} className="w-full">
+                        {liveW > 0 && bandRows.map((row, i) => (
+                            <BounceCards
+                                key={i}
+                                images={row}
+                                containerWidth="100%"
+                                containerHeight={card + (i === 0 ? 100 : 60)}
+                                featured={i === 0 ? 2 : -1}
+                                cardSize={card}
+                                spread={spreadFor(row.length)}
+                                rotation={8}
+                                pushDistance={card * 0.55}
+                                hoverScale={1.04}
+                                borderWidth={3}
+                                borderColor="rgba(255,255,255,0.85)"
+                                radius={16}
+                            />
+                        ))}
+                    </div>
                 </div>
             </motion.div>
         </div>

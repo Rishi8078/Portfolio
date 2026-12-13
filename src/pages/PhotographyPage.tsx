@@ -2,6 +2,8 @@ import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { useLayoutEffect } from 'react';
 import { galleryPhotos } from '../data/photos';
+import GlitchHeading from '../components/GlitchHeading';
+import { fadeUpVariants } from '../lib/motion';
 
 export default function PhotographyPage() {
     // Scroll to top on mount
@@ -26,50 +28,35 @@ export default function PhotographyPage() {
                 }}
             />
 
+            <Link
+                to="/"
+                aria-label="Back to home"
+                className="absolute left-6 top-28 z-20 flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-white/[0.03] text-white/60 transition hover:bg-white/10 hover:text-white sm:left-10 lg:left-16"
+            >
+                <svg aria-hidden="true" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 12H5m7 7-7-7 7-7" /></svg>
+            </Link>
+
             <motion.div
                 initial={{ y: 30, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
                 transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
                 className="relative z-10 w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-16"
             >
-                {/* Header Section */}
-                <div className="flex flex-col gap-8 mb-16 max-w-4xl mx-auto">
-                    <Link
-                        to="/"
-                        className="group flex w-11 h-11 items-center justify-center rounded-full bg-white/[0.03] border border-white/20 text-white/60 transition duration-200 hover:bg-white/10 hover:text-white hover:border-white/20 hover:scale-105"
-                        aria-label="Back to home"
-                    >
-                        <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            width="18"
-                            height="18"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="2"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            className="transition-transform duration-500 group-hover:-translate-x-0.5"
-                        >
-                            <path d="M19 12H5" />
-                            <path d="M12 19l-7-7 7-7" />
-                        </svg>
-                    </Link>
-
-                    <div className="flex flex-col gap-4">
-                        <div className="inline-flex rounded-full border border-white/10 bg-white/5 px-4 py-1.5 backdrop-blur-md self-start">
-                            <p className="font-mono text-xs font-bold uppercase tracking-[0.3em] text-white/70">
-                                Visuals
-                            </p>
-                        </div>
-                        <h2 className="font-pixel text-4xl sm:text-5xl uppercase tracking-tight text-white/90">
-                            Photo<span className="text-white/60">graphy</span>
-                        </h2>
-                        <p className="max-w-xl text-white/70 text-[1.05rem] leading-relaxed mt-2">
-                            Captured moments, architectural studies, and experiments with light and shadow.
-                        </p>
-                    </div>
-                </div>
+                {/* Heading: same layout as /background */}
+                <motion.div
+                    variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.15 } } }}
+                    initial="hidden"
+                    animate="visible"
+                    className="mx-auto mb-16 flex max-w-4xl flex-col items-center justify-center text-center sm:mb-24"
+                >
+                    <GlitchHeading variants={fadeUpVariants} dataText="PHOTOGRAPHY" className="section-heading-glow font-pixel text-[3rem] uppercase leading-[0.85] tracking-tight text-white sm:text-[4.5rem] md:text-[6rem] lg:text-[7.5rem]">
+                        Photo<br />
+                        <span className="text-white/60">graphy</span>
+                    </GlitchHeading>
+                    <motion.p variants={fadeUpVariants} className="mt-8 max-w-xl text-[1.05rem] leading-relaxed text-white/70">
+                        Photos from my travels, from the Alps and the Dolomites to the Himalayas and the markets of Meghalaya.
+                    </motion.p>
+                </motion.div>
 
                 {/* Masonry Layout Grid */}
                 <div className="columns-1 sm:columns-2 lg:columns-3 gap-6 space-y-6">

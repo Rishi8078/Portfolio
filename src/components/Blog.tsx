@@ -89,7 +89,7 @@ export default function Blog() {
             My <span className="text-white/60">Thoughts</span>
           </GlitchHeading>
           <motion.p variants={fadeUpVariants} className="mt-6 max-w-2xl text-[1.05rem] leading-relaxed text-white/60 sm:text-[1.15rem]">
-            Write-ups and how-to guides from my projects and homelab.
+            Notes from my projects: robots, Wi-Fi sensing, AI tools and my homelab.
           </motion.p>
         </motion.div>
 

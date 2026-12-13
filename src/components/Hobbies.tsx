@@ -24,7 +24,7 @@ export default function Hobbies() {
                         Creative <span className="text-white/60">Outlets</span>
                     </GlitchHeading>
                     <motion.p variants={fadeUpVariants} className="mt-6 max-w-2xl text-[1.05rem] leading-relaxed text-white/60 sm:text-[1.15rem]">
-                        Outside of engineering, I'm usually behind a camera or in front of a mic with my band.
+                        Away from the desk, I take photos when I travel and sing lead in a band.
                     </motion.p>
                 </motion.div>
 
