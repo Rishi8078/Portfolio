@@ -1,9 +1,9 @@
 import { motion } from 'framer-motion';
-import { Link } from 'react-router-dom';
 import { useLayoutEffect } from 'react';
 import { galleryPhotos } from '../data/photos';
 import GlitchHeading from '../components/GlitchHeading';
 import { fadeUpVariants } from '../lib/motion';
+import FloatingBack from '../components/FloatingBack';
 
 export default function PhotographyPage() {
     // Scroll to top on mount
@@ -28,13 +28,7 @@ export default function PhotographyPage() {
                 }}
             />
 
-            <Link
-                to="/"
-                aria-label="Back to home"
-                className="absolute left-6 top-28 z-20 flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-white/[0.03] text-white/60 transition hover:bg-white/10 hover:text-white sm:left-10 lg:left-16"
-            >
-                <svg aria-hidden="true" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 12H5m7 7-7-7 7-7" /></svg>
-            </Link>
+            <FloatingBack to="/" label="Back to home" />
 
             <motion.div
                 initial={{ y: 30, opacity: 0 }}

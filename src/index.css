@@ -555,3 +555,11 @@ textarea:focus-visible,
   display: none;
   background: transparent;
 }
+
+/* Side menu link hover (Osmo wipe): the word rolls up to its copy as the tint wipes in */
+.wipe-link__heading { text-shadow: 0 1em 0 currentColor; transition: transform .55s cubic-bezier(.65,.05,0,1); }
+.wipe-link__bg { transform: scaleY(0); transform-origin: 50% 100%; transition: transform .55s cubic-bezier(.65,.05,0,1); }
+@media (hover: hover) {
+  .wipe-link:hover .wipe-link__heading { transform: translateY(-1em); transition-delay: .1s; }
+  .wipe-link:hover .wipe-link__bg { transform: scaleY(1); }
+}

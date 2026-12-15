@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { posts as featuredPosts } from '../data/posts';
 import { useLayoutEffect } from 'react';
+import FloatingBack from '../components/FloatingBack';
 
 
 export default function BlogArchivePage() {
@@ -11,7 +12,7 @@ export default function BlogArchivePage() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#040810] relative overflow-hidden pt-44 lg:pt-32 pb-24">
+    <div className="min-h-screen bg-[#040810] relative overflow-hidden pt-32 pb-24">
       {/* Background Grid & Glow (matching main site) */}
       <div className="pointer-events-none absolute inset-0 z-0 flex items-center justify-center">
         <div
@@ -27,14 +28,7 @@ export default function BlogArchivePage() {
         }}
       />
 
-      <Link
-        to="/"
-        state={{ scrollTo: 'blog' }}
-        aria-label="Back to home"
-        className="absolute left-6 top-28 z-20 flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-white/[0.03] text-white/60 transition hover:bg-white/10 hover:text-white sm:left-10 lg:left-16"
-      >
-        <svg aria-hidden="true" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 12H5m7 7-7-7 7-7" /></svg>
-      </Link>
+      <FloatingBack to="/" state={{ scrollTo: 'blog' }} label="Back to home" />
 
       <motion.div
         initial={{ y: 30, opacity: 0 }}

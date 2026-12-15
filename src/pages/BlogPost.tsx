@@ -5,6 +5,7 @@ import remarkGfm from 'remark-gfm';
 import rehypeRaw from 'rehype-raw';
 import { getPostById, posts, Post } from '../data/posts.js';
 import { useLayoutEffect, useMemo, Children, isValidElement } from 'react';
+import FloatingBack from '../components/FloatingBack';
 
 const CALLOUT_TITLES: Record<string, string> = {
   note: 'Note',
@@ -95,19 +96,12 @@ export default function BlogPost() {
 
   return (
     <>
-      <Link
-        to={fromArchive ? '/blog' : '/'}
-        state={fromArchive ? undefined : { scrollTo: 'blog' }}
-        aria-label={fromArchive ? 'Back to all posts' : 'Back to home'}
-        className="absolute left-6 top-28 z-20 flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-white/[0.03] text-white/60 transition hover:bg-white/10 hover:text-white sm:left-10 lg:left-16"
-      >
-        <svg aria-hidden="true" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 12H5m7 7-7-7 7-7" /></svg>
-      </Link>
+      <FloatingBack to={fromArchive ? '/blog' : '/'} state={fromArchive ? undefined : { scrollTo: 'blog' }} label={fromArchive ? 'Back to all posts' : 'Back to home'} />
     <motion.article
       initial={{ opacity: 0, y: 30 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-      className="relative w-full min-h-screen pt-44 lg:pt-32 pb-24 px-6 sm:px-8 lg:px-16 max-w-4xl mx-auto"
+      className="relative w-full min-h-screen pt-32 pb-24 px-6 sm:px-8 lg:px-16 max-w-4xl mx-auto"
     >
       {/* Simplified, elegant top navigation */}
       <div className="mb-12 flex flex-col gap-6">
