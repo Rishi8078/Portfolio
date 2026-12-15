@@ -88,7 +88,7 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <BrowserRouter>
-        <div className="min-h-screen bg-[#040810] text-white selection:bg-white/30 transition-colors relative">
+        <div className="min-h-screen overflow-x-clip bg-[#040810] text-white selection:bg-white/30 transition-colors relative">
           <AnimatePresence>
             {isLoading && !hasLoadedOnce && (
               <Loading setIsLoading={setIsLoading} />
